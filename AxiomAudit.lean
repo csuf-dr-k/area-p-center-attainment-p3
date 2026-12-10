@@ -1,0 +1,13 @@
+import Mathlib
+import P3_Global_Minimality_Lean_Fixed
+
+#print axioms P3Attainment.square_cover
+#print axioms P3Attainment.exact_square_cover
+#print axioms P3Attainment.exact_witness_lower_bound
+#print axioms P3Attainment.exact_p3_attainment
+#print axioms P3Attainment.omitted_witness_strict_cover
+#print axioms P3Attainment.exact_attainment_iff_contains_witness
+#print axioms P3Attainment.minimum_attaining_cardinality
+#print axioms P3Attainment.unique_minimum_attaining_set
+#print axioms P3Attainment.witnessSet_attains
+#print axioms P3Attainment.exact_p3_global_minimality

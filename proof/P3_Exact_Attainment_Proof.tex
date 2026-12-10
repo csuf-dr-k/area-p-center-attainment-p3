@@ -1,0 +1,272 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Q}{[0,1]^2}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Rstar}{R_3^*}
+\title{Exact Finite-Demand Attainment for Three-Center Covering of the Unit Square}
+\author{A mathematical proof with a Lean 4/Mathlib certificate}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit set of 16 boundary demand points whose optimal
+three-center Euclidean covering radius equals that of the entire unit square:
+$\sqrt{65}/16$. The upper bound is a three-rectangle covering. The lower bound
+uses an exact integer incompatibility graph and the certificate that every
+six-point subset contains an incompatible pair. The finite certificate is
+formalized by kernel reduction in Lean 4/Mathlib; an independent integer
+recursion provides the complete independence polynomial. This establishes
+attainment, but does not assert minimality of the 16-point cardinality.
+\end{abstract}
+
+\section{Problem statement and exact theorem}
+Write $Q=\Q$. For a nonempty finite set $V\subseteq Q$, let
+\[
+ \rho_3(V)=\min_{c_0,c_1,c_2\in Q}\ \max_{v\in V}\ \min_{k\in\{0,1,2\}}
+ \norm{v-c_k},
+\qquad
+ \Rstar=\min_{c_0,c_1,c_2\in Q}\ \max_{x\in Q}\ \min_{k\in\{0,1,2\}}
+ \norm{x-c_k}.
+\]
+The minima exist by compactness. A finite set $V$ \emph{attains} the continuous
+three-center radius if $\rho_3(V)=\Rstar$.
+
+\begin{theorem}[Exact attainment for $p=3$]\label{thm:main}
+Let
+\[
+ T=\left\{0,\frac18,\frac12,\frac78,1\right\},\qquad
+ V=\bigl(T\times\{0,1\}\bigr)\cup\bigl(\{0,1\}\times T\bigr).
+\]
+Then $V\subseteq Q$ consists of 16 distinct boundary points and
+\[
+ \boxed{\rho_3(V)=\Rstar=\frac{\sqrt{65}}{16}.}
+\]
+\end{theorem}
+
+\section{Upper bound: three explicit covering disks}
+Partition $Q$ into three closed rectangles with disjoint interiors:
+\[
+ B=[0,1]\times[0,1/8],\qquad
+ L=[0,1/2]\times[1/8,1],\qquad
+ U=[1/2,1]\times[1/8,1].
+\]
+Use their respective centers
+\[
+ c_B=(1/2,1/16),\qquad
+ c_L=(1/4,9/16),\qquad
+ c_U=(3/4,9/16).
+\]
+Each belongs to $Q$. Every point of a rectangle lies at squared distance at
+most one quarter of the squared diagonal from its center, and here
+\[
+ \frac14\left(1^2+(1/8)^2\right)
+ =\frac14\left((1/2)^2+(7/8)^2\right)
+ =\frac{65}{256}.
+\]
+Thus the three radius-$\sqrt{65}/16$ disks cover $Q$, giving
+\begin{equation}\label{eq:upper}
+ \rho_3(V)\le\Rstar\le\frac{\sqrt{65}}{16}.
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=4.1]
+  \draw[line width=0.65pt] (0,0) rectangle (1,1);
+  \draw[gray,dashed] (0,0.125)--(1,0.125);
+  \draw[gray,dashed] (0.5,0.125)--(0.5,1);
+  \foreach \t in {0,0.125,0.5,0.875,1} {
+    \fill (0,\t) circle[radius=0.011];
+    \fill (1,\t) circle[radius=0.011];
+    \fill (\t,0) circle[radius=0.011];
+    \fill (\t,1) circle[radius=0.011];
+  }
+  \foreach \x/\y in {0.5/0.0625,0.25/0.5625,0.75/0.5625} {
+    \draw[line width=0.75pt] (\x-0.017,\y-0.017)--(\x+0.017,\y+0.017);
+    \draw[line width=0.75pt] (\x-0.017,\y+0.017)--(\x+0.017,\y-0.017);
+  }
+  \node[font=\footnotesize,anchor=south] at (0.25,0.59) {$c_L$};
+  \node[font=\footnotesize,anchor=south] at (0.75,0.59) {$c_U$};
+  \node[font=\footnotesize,anchor=east] at (0.45,0.0625) {$c_B$};
+  \node[font=\footnotesize,anchor=east] at (-0.025,0) {$0$};
+  \node[font=\footnotesize,anchor=west] at (1.025,0) {$1$};
+  \node[font=\footnotesize,anchor=east] at (0,1.02) {$1$};
+\end{tikzpicture}
+\caption{The 16 demand points (solid dots), the rectangle partition
+(dashed segments), and the three covering centers (crosses).}
+\label{fig:partition}
+\end{figure}
+
+\section{Lower bound: an exact six-point certificate}
+Number the points of $V$ by $v_0,\ldots,v_{15}$, and let $q_i=8v_i\in\mathbb Z^2$.
+The following coordinates are exactly those used in the accompanying Lean file:
+\[
+\begin{array}{c|rrrrrrrr}
+i&0&1&2&3&4&5&6&7\\\hline
+q_i&(0,0)&(0,1)&(0,4)&(0,7)&(0,8)&(1,0)&(1,8)&(4,0)
+\\[3pt]
+i&8&9&10&11&12&13&14&15\\\hline
+q_i&(4,8)&(7,0)&(7,8)&(8,0)&(8,1)&(8,4)&(8,7)&(8,8)
+\end{array}
+\]
+Construct a graph $G$ with vertex set $\{0,\ldots,15\}$ and an edge
+between two \emph{distinct} vertices $i,j$ precisely when
+\begin{equation}\label{eq:far}
+ \norm{q_i-q_j}^2=(q_{i1}-q_{j1})^2+(q_{i2}-q_{j2})^2\ge65.
+\end{equation}
+The test is an exact integer inequality. This graph has 50 edges.
+
+\begin{lemma}[Six-point incompatibility certificate]\label{lem:six}
+Every six-element subset of $\{0,\ldots,15\}$ contains two vertices
+$i\ne j$ satisfying~\eqref{eq:far}.
+\end{lemma}
+\begin{proof}
+There are exactly $\binom{16}{6}=8008$ six-element subsets. For each such
+subset $S$, evaluate the finite integer proposition
+\[
+ \bigvee_{\substack{i,j\in S\\i<j}}
+ \bigl[\,(q_{i1}-q_{j1})^2+(q_{i2}-q_{j2})^2\ge65\,\bigr].
+\]
+Every proposition is true. This is an exhaustive \emph{exact} certificate,
+not a numerical approximation: the accompanying Lean theorem
+\texttt{six\_points\_contain\_far\_pair} uses
+\texttt{Finset.powersetCard 6}, an explicit constructive decision procedure
+for the integer predicate, and \texttt{decide +kernel}. A separate
+standard-library Python audit computes the independence counts below by
+an independent recurrence, thereby reproducing the combinatorial conclusion.
+\end{proof}
+
+\begin{lemma}[Independent-set bound]\label{lem:alpha}
+Every independent set of $G$ has at most five vertices. In fact,
+$\alpha(G)=5$.
+\end{lemma}
+\begin{proof}
+If an independent set $S$ had at least six vertices, selecting any six
+would contradict Lemma~\ref{lem:six}. Conversely, vertices
+$\{0,1,2,3,4\}$ form an independent set, since they all lie on the
+left side of the square and the squared distance between their scaled
+coordinates is at most $8^2=64<65$.
+\end{proof}
+
+For a fully specified independent reproduction of the certificate, let
+$\mathcal I_k$ be all independent subsets of vertices $\{0,\ldots,k-1\}$,
+with $\mathcal I_0=\{\varnothing\}$. Define
+\[
+ N_k=\{i:0\le i<k,\ \norm{q_i-q_k}^2\ge65\},\qquad
+ \mathcal I_{k+1}=\mathcal I_k\ \cup\
+ \{S\cup\{k\}:S\in\mathcal I_k,\ S\cap N_k=\varnothing\}.
+\]
+The two classes in this union are disjoint. All operations require only
+integer comparisons, integer addition, and finite-set operations. The full
+independence polynomial and its intermediate counts are
+\begin{equation}\label{eq:poly}
+ \sum_{S\in\mathcal I_{16}}z^{|S|}
+ =1+16z+70z^2+112z^3+77z^4+20z^5.
+\end{equation}
+In particular, there are 296 independent subsets and none has size six.
+Table~\ref{tab:counts} records the complete recursion for reproducibility.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{7.6pt}
+\begin{tabular}{r|rrrrrr|r}
+\toprule
+$k$&$|S|=0$&$1$&$2$&$3$&$4$&$5$&total\\
+\midrule
+ 0&1&0&0&0&0&0&1\\
+ 1&1&1&0&0&0&0&2\\
+ 2&1&2&1&0&0&0&4\\
+ 3&1&3&3&1&0&0&8\\
+ 4&1&4&6&4&1&0&16\\
+ 5&1&5&10&10&5&1&32\\
+ 6&1&6&14&16&9&2&48\\
+ 7&1&7&19&25&16&4&72\\
+ 8&1&8&23&31&20&5&88\\
+ 9&1&9&28&38&24&6&106\\
+10&1&10&32&44&28&7&122\\
+11&1&11&37&50&32&8&139\\
+12&1&12&41&56&36&9&155\\
+13&1&13&47&66&43&11&181\\
+14&1&14&54&78&49&12&208\\
+15&1&15&62&94&61&15&248\\
+16&1&16&70&112&77&20&296\\
+\bottomrule
+\end{tabular}
+\caption{Exact numbers of independent subsets of $\{0,\ldots,k-1\}$.
+There are no independent sets of size greater than five.}
+\label{tab:counts}
+\end{table}
+
+\section{Proof of exact attainment}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The three explicit centers prove the upper bound~\eqref{eq:upper}.
+To prove the lower bound, suppose that some three disks of common radius
+$0\le r<\sqrt{65}/16$ cover all 16 points of $V$.
+Assign each point to one of the disks that covers it.
+
+If points $v_i,v_j$ are assigned to the same disk with center $c$, then
+\[
+ \norm{v_i-v_j}^2
+ \le 2\norm{v_i-c}^2+2\norm{v_j-c}^2
+ \le4r^2<\frac{65}{64}.
+\]
+The first inequality follows from the parallelogram identity (or from
+the squared triangle inequality). Since $q_i=8v_i$, it follows that
+$\norm{q_i-q_j}^2<65$. Thus no assigned group contains an edge of $G$.
+By Lemma~\ref{lem:alpha}, each group has at most five members. The three
+groups cannot accommodate all 16 points because $3\cdot5=15$.
+This contradiction proves $\rho_3(V)\ge\sqrt{65}/16$.
+Finally $V\subseteq Q$ gives $\rho_3(V)\le\Rstar$; hence
+\[
+ \frac{\sqrt{65}}{16}\le\rho_3(V)
+ \le\Rstar\le\frac{\sqrt{65}}{16},
+\]
+proving the stated equalities.
+\end{proof}
+
+\section{Correspondence with the Lean formal proof}
+The attached \texttt{P3\_Attainment.lean} uses
+\texttt{Point = \(\mathbb R\times\mathbb R\)} and squared Euclidean distance
+\texttt{sqDist}. It defines $R^2=65/256$ and $R=\sqrt{65}/16$,
+encodes the integer table as \texttt{scaled : Fin 16 -> Int x Int}, and sets
+\texttt{witness i = scaled i / 8}. The following are the main verified
+components:
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \texttt{square\_cover} and \texttt{optimal\_in\_square} establish the
+three-center covering of the whole square with admissible centers.
+\item \texttt{six\_points\_contain\_far\_pair} checks the 8008 six-point
+subsets using kernel reduction on exact integer comparisons.
+\item \texttt{independent\_set\_bound} converts that finite certificate into
+the bound of five vertices per disk.
+\item \texttt{witness\_lower\_bound} combines the squared-distance
+inequality with the disjoint assignment of 16 indices to three fibers.
+\item \texttt{exact\_p3\_attainment} combines injectivity of the scaled
+coordinate table, square membership, the covering, and the lower bound.
+\end{enumerate}
+The final Lean theorem avoids defining an abstract minimum: it proves
+\emph{both} an explicit full-square covering of radius $R$ and the fact that
+\emph{every} three-center covering of the finite witness by disks of
+nonnegative radius $r$ satisfies $r\ge R$. These statements imply the
+minimization equalities in Theorem~\ref{thm:main}.
+
+\paragraph{Formal verification status.}
+The user's local Lean run of the unmodified v6 source reported only the
+standard axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound} for \texttt{exact\_p3\_attainment}, with no
+\texttt{sorryAx}. The remaining message was a style-linter warning
+requesting an explanation for the scoped heartbeat setting.
+The accompanying Lean file adds two comment lines beneath that setting;
+it changes neither declarations nor proof terms. The package retains the
+original v6 source and a unified diff. The annotated source was not
+recompiled in the document-preparation environment.
+
+\end{document}

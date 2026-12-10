@@ -1,0 +1,202 @@
+=== TOOLCHAIN ===
+leanprover/lean4:v4.37.0-rc1
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+Python 3.11.11
+=== SOURCE INTEGRITY ===
+.gitignore: OK
+AxiomAudit.lean: OK
+P3_Global_Minimality_Lean_Fixed.lean: OK
+README.md: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+proof/P3_Exact_Attainment_Proof.pdf: OK
+proof/P3_Exact_Attainment_Proof.tex: OK
+proof/P3_Global_Minimality_Verified.pdf: OK
+proof/P3_Global_Minimality_Verified.tex: OK
+scripts/P3_Global_Minimality_Exact_Audit.py: OK
+scripts/P3_Independent_Set_Audit.py: OK
+scripts/P3_Six_Point_Audit.py: OK
+verification/expected/P3_Global_Minimality_Exact_Audit_Output.txt: OK
+verification/expected/P3_Independent_Set_Audit_Output.txt: OK
+verification/expected/P3_Six_Point_Audit_Output.txt: OK
+verification/lean-4.37-compatibility.patch: OK
+verify.sh: OK
+=== INSTALL PINNED DEPENDENCIES ===
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 9133 file(s)
+=== CHECK DEPENDENCY REVISIONS ===
+PASS: mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+PASS: plausible 0d8633efc105d6b15b59a8103614ae0291ee8827
+PASS: LeanSearchClient 146200e1ecbf7397e361475b5c0905adc5fe0670
+PASS: importGraph cf947504529b8e2ee114e852133d13e4ac923e9b
+PASS: proofwidgets 197b8bdfd8bbfea6dff6ac04170a710b231c3aaa
+PASS: aesop 637fdbb8689a3387a82568b07355231f892144d7
+PASS: Qq ad0c9f87cfe7b41b93446472004724a1646a22f4
+PASS: batteries 87486d547af639cb39c01f0d2f8025aa47d7dde1
+PASS: Cli c830de39b67d5d447d854a4e390fff9bb0a9c897
+DEPENDENCY VERIFICATION: PASS
+=== BUILD FORMAL PROOF ===
+⚠ [18291/18293] Built P3_Global_Minimality_Lean_Fixed (38s)
+warning: P3_Global_Minimality_Lean_Fixed.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: P3_Global_Minimality_Lean_Fixed.lean:934:0: 'P3Attainment.exact_p3_global_minimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18292/18293] Ran P3_Global_Minimality_Lean_Fixed:irArts
+warning: P3_Global_Minimality_Lean_Fixed.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18293 jobs).
+	Command being timed: "lake build"
+	User time (seconds): 64.39
+	System time (seconds): 7.59
+	Percent of CPU this job got: 158%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:45.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10964128
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 562510
+	Voluntary context switches: 147855
+	Involuntary context switches: 495
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24456
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== AXIOM AUDIT ===
+'P3Attainment.square_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P3Attainment.exact_square_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P3Attainment.exact_witness_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P3Attainment.exact_p3_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P3Attainment.omitted_witness_strict_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P3Attainment.exact_attainment_iff_contains_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P3Attainment.minimum_attaining_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P3Attainment.unique_minimum_attaining_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P3Attainment.witnessSet_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P3Attainment.exact_p3_global_minimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "lake env lean AxiomAudit.lean"
+	User time (seconds): 2.15
+	System time (seconds): 1.93
+	Percent of CPU this job got: 102%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6097824
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 127791
+	Voluntary context switches: 5663
+	Involuntary context switches: 59
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== VALIDATE AXIOM DEPENDENCIES ===
+PASS: square_cover: Classical.choice, Quot.sound, propext
+PASS: exact_square_cover: Classical.choice, Quot.sound, propext
+PASS: exact_witness_lower_bound: Classical.choice, Quot.sound, propext
+PASS: exact_p3_attainment: Classical.choice, Quot.sound, propext
+PASS: omitted_witness_strict_cover: Classical.choice, Quot.sound, propext
+PASS: exact_attainment_iff_contains_witness: Classical.choice, Quot.sound, propext
+PASS: minimum_attaining_cardinality: Classical.choice, Quot.sound, propext
+PASS: unique_minimum_attaining_set: Classical.choice, Quot.sound, propext
+PASS: witnessSet_attains: Classical.choice, Quot.sound, propext
+PASS: exact_p3_global_minimality: Classical.choice, Quot.sound, propext
+AXIOM AUDIT: PASS (10/10)
+=== INDEPENDENT EXACT PYTHON VERIFICATION ===
+
+--- P3_Six_Point_Audit ---
+PASS: Every one of the 8008 six-point subsets has an incompatible pair.
+PASS: P3_Six_Point_Audit
+
+--- P3_Independent_Set_Audit ---
+n  c0 c1 c2 c3 c4 c5  total
+ 1   1   1   0   0   0   0     2
+ 2   1   2   1   0   0   0     4
+ 3   1   3   3   1   0   0     8
+ 4   1   4   6   4   1   0    16
+ 5   1   5  10  10   5   1    32
+ 6   1   6  14  16   9   2    48
+ 7   1   7  19  25  16   4    72
+ 8   1   8  23  31  20   5    88
+ 9   1   9  28  38  24   6   106
+10   1  10  32  44  28   7   122
+11   1  11  37  50  32   8   139
+12   1  12  41  56  36   9   155
+13   1  13  47  66  43  11   181
+14   1  14  54  78  49  12   208
+15   1  15  62  94  61  15   248
+16   1  16  70 112  77  20   296
+PASS: 50 edges, 296 independent sets, independence number 5.
+PASS: P3_Independent_Set_Audit
+
+--- P3_Global_Minimality_Exact_Audit ---
+PASS: exactly seven listed contact points among the 16 demands.
+PASS: omitted a all six active contacts improve under exact perturbation.
+PASS: omitted b all six active contacts improve under exact perturbation.
+PASS: omitted d all six active contacts improve under exact perturbation.
+PASS: all 16 single-deletion cases have a 3-disk cover of radius 1/2.
+PASS: 50 incompatibility edges, 8008 six-subsets, independence polynomial
+      1 + 16z + 70z^2 + 112z^3 + 77z^4 + 20z^5.
+CERTIFICATE PASSED: finite arithmetic and geometry checks exact (fractions/integers).
+PASS: P3_Global_Minimality_Exact_Audit
+PYTHON VERIFICATION: PASS (3/3)
+=== VERIFY ALL ARTIFACTS UNCHANGED ===
+.gitignore: OK
+AxiomAudit.lean: OK
+P3_Global_Minimality_Lean_Fixed.lean: OK
+README.md: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+proof/P3_Exact_Attainment_Proof.pdf: OK
+proof/P3_Exact_Attainment_Proof.tex: OK
+proof/P3_Global_Minimality_Verified.pdf: OK
+proof/P3_Global_Minimality_Verified.tex: OK
+scripts/P3_Global_Minimality_Exact_Audit.py: OK
+scripts/P3_Independent_Set_Audit.py: OK
+scripts/P3_Six_Point_Audit.py: OK
+verification/expected/P3_Global_Minimality_Exact_Audit_Output.txt: OK
+verification/expected/P3_Independent_Set_Audit_Output.txt: OK
+verification/expected/P3_Six_Point_Audit_Output.txt: OK
+verification/lean-4.37-compatibility.patch: OK
+verify.sh: OK
+
+============================================
+P3 EXACT ATTAINMENT AND MINIMALITY: PASS
+============================================
+	Command being timed: "bash verify.sh"
+	User time (seconds): 70.58
+	System time (seconds): 11.87
+	Percent of CPU this job got: 148%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:55.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10964128
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 741150
+	Voluntary context switches: 155688
+	Involuntary context switches: 623
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24456
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

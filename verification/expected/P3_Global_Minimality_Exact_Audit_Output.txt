@@ -1,0 +1,8 @@
+PASS: exactly seven listed contact points among the 16 demands.
+PASS: omitted a all six active contacts improve under exact perturbation.
+PASS: omitted b all six active contacts improve under exact perturbation.
+PASS: omitted d all six active contacts improve under exact perturbation.
+PASS: all 16 single-deletion cases have a 3-disk cover of radius 1/2.
+PASS: 50 incompatibility edges, 8008 six-subsets, independence polynomial
+      1 + 16z + 70z^2 + 112z^3 + 77z^4 + 20z^5.
+CERTIFICATE PASSED: finite arithmetic and geometry checks exact (fractions/integers).

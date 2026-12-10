@@ -1,0 +1,12 @@
+name = "ExactAttainmentP3"
+version = "0.1.0"
+keywords = ["math", "geometry", "optimization"]
+defaultTargets = ["P3_Global_Minimality_Lean_Fixed"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "P3_Global_Minimality_Lean_Fixed"

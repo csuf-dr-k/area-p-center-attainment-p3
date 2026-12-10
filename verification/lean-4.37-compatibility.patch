@@ -1,0 +1,28 @@
+--- original/P3_Global_Minimality_Lean_Fixed.lean
++++ publication/P3_Global_Minimality_Lean_Fixed.lean
+@@ -430,9 +430,10 @@
+ 
+ private theorem moved_in_square (m k : Fin 3) (t : ℝ)
+     (ht0 : 0 ≤ t) (ht1 : t ≤ (1 : ℝ)/16) : InSquare (moved m t k) := by
++  unfold InSquare
+   fin_cases m <;> fin_cases k <;>
+-    (simp [InSquare, moved, optimal, displacement] <;>
+-      (repeat' constructor) <;> norm_num <;> linarith)
++    refine ⟨?_, ?_, ?_, ?_⟩ <;>
++    norm_num [moved, optimal, displacement] <;> linarith
+ 
+ /- The following finite certificate separates the rational arithmetic
+    from the analytic perturbation step.  There are 3*7=21 cases.  For each
+@@ -641,9 +642,10 @@
+ private theorem symmetry_in_square (fx fy tr : Bool) (p : Point)
+     (hp : InSquare p) : InSquare (symmetry fx fy tr p) := by
+   rcases hp with ⟨hx0,hx1,hy0,hy1⟩
++  unfold InSquare
+   cases fx <;> cases fy <;> cases tr <;>
+-    simp [symmetry, InSquare] <;>
+-    (repeat' constructor) <;> linarith
++    refine ⟨?_, ?_, ?_, ?_⟩ <;>
++    simp [symmetry] <;> linarith
+ 
+ private theorem symmetry_inverse (fx fy tr : Bool) (p : Point) :
+     symmetry fx fy tr (inverseSymmetry fx fy tr p) = p := by

@@ -1,0 +1,1 @@
+PASS: Every one of the 8008 six-point subsets has an incompatible pair.
